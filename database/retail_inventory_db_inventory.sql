@@ -1,0 +1,61 @@
+CREATE DATABASE  IF NOT EXISTS `retail_inventory_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `retail_inventory_db`;
+-- MySQL dump 10.13  Distrib 8.0.41, for Win64 (x86_64)
+--
+-- Host: localhost    Database: retail_inventory_db
+-- ------------------------------------------------------
+-- Server version	8.0.41
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `inventory`
+--
+
+DROP TABLE IF EXISTS `inventory`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `inventory` (
+  `inventory_id` int NOT NULL AUTO_INCREMENT,
+  `product_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `current_stock` int NOT NULL,
+  `safety_stock` int NOT NULL,
+  `last_updated` date NOT NULL,
+  PRIMARY KEY (`inventory_id`),
+  UNIQUE KEY `uq_product_store` (`product_id`,`store_id`),
+  KEY `fk_inventory_store` (`store_id`),
+  CONSTRAINT `fk_inventory_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`product_id`),
+  CONSTRAINT `fk_inventory_store` FOREIGN KEY (`store_id`) REFERENCES `stores` (`store_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=61 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `inventory`
+--
+
+LOCK TABLES `inventory` WRITE;
+/*!40000 ALTER TABLE `inventory` DISABLE KEYS */;
+INSERT INTO `inventory` VALUES (1,1,2,22,15,'2026-08-14'),(2,1,1,21,15,'2026-08-14'),(3,2,2,24,10,'2026-08-14'),(4,2,1,22,10,'2026-08-14'),(5,3,2,8,8,'2026-08-14'),(6,3,1,23,8,'2026-08-14'),(7,4,2,28,12,'2026-08-14'),(8,4,1,8,12,'2026-08-14'),(9,5,2,3,10,'2026-08-14'),(10,5,1,25,10,'2026-08-14'),(11,6,2,32,8,'2026-08-14'),(12,6,1,3,8,'2026-08-14'),(13,7,2,34,10,'2026-08-14'),(14,7,1,27,10,'2026-08-14'),(15,8,2,8,6,'2026-08-14'),(16,8,1,28,6,'2026-08-14'),(17,9,2,38,20,'2026-08-14'),(18,9,1,8,20,'2026-08-14'),(19,10,2,40,25,'2026-08-14'),(20,10,1,30,25,'2026-08-14'),(21,11,2,42,20,'2026-08-14'),(22,11,1,31,20,'2026-08-14'),(23,12,2,3,15,'2026-08-14'),(24,12,1,32,15,'2026-08-14'),(25,13,2,8,15,'2026-08-14'),(26,13,1,3,15,'2026-08-14'),(27,14,2,48,15,'2026-08-14'),(28,14,1,8,15,'2026-08-14'),(29,15,2,50,12,'2026-08-14'),(30,15,1,35,12,'2026-08-14'),(31,16,2,52,30,'2026-08-14'),(32,16,1,36,30,'2026-08-14'),(33,17,2,54,25,'2026-08-14'),(34,17,1,37,25,'2026-08-14'),(35,18,2,8,15,'2026-08-14'),(36,18,1,38,15,'2026-08-14'),(37,19,2,3,5,'2026-08-14'),(38,19,1,8,5,'2026-08-14'),(39,20,2,60,5,'2026-08-14'),(40,20,1,3,5,'2026-08-14'),(41,21,2,62,4,'2026-08-14'),(42,21,1,41,4,'2026-08-14'),(43,22,2,64,15,'2026-08-14'),(44,22,1,42,15,'2026-08-14'),(45,23,2,8,8,'2026-08-14'),(46,23,1,43,8,'2026-08-14'),(47,24,2,68,20,'2026-08-14'),(48,24,1,8,20,'2026-08-14'),(49,25,2,70,10,'2026-08-14'),(50,25,1,45,10,'2026-08-14'),(51,26,2,3,6,'2026-08-14'),(52,26,1,46,6,'2026-08-14'),(53,27,2,74,15,'2026-08-14'),(54,27,1,3,15,'2026-08-14'),(55,28,2,8,15,'2026-08-14'),(56,28,1,48,15,'2026-08-14'),(57,29,2,78,10,'2026-08-14'),(58,29,1,8,10,'2026-08-14'),(59,30,2,20,12,'2026-08-14'),(60,30,1,50,12,'2026-08-14');
+/*!40000 ALTER TABLE `inventory` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-12-03 10:49:26
